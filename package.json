@@ -1,0 +1,17 @@
+{
+  "name": "env-contract",
+  "version": "0.1.0",
+  "description": "Check that environment variables used in source code are documented in .env.example",
+  "type": "module",
+  "bin": {
+    "env-contract": "bin/env-contract.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/env-contract.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
