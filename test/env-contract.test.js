@@ -27,6 +27,16 @@ const duplicate = process.env.API_URL;
   assert.deepEqual([...result], ["API_URL", "FEATURE_ENABLED"]);
 });
 
+test("findEnvironmentUsage recognizes quoted bracket access", () => {
+  const result = findEnvironmentUsage(`
+const endpoint = process.env["API_URL"];
+const token = process.env['API_TOKEN'];
+const enabled = import.meta.env["FEATURE_ENABLED"];
+`);
+
+  assert.deepEqual([...result], ["API_URL", "API_TOKEN", "FEATURE_ENABLED"]);
+});
+
 test("inspectContract reports missing and unused variables", async () => {
   const root = await mkdtemp(join(tmpdir(), "env-contract-"));
   const source = join(root, "src");

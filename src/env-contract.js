@@ -24,6 +24,8 @@ export function findEnvironmentUsage(contents) {
   const patterns = [
     /\bprocess\.env\.([A-Z_][A-Z0-9_]*)\b/gu,
     /\bimport\.meta\.env\.([A-Z_][A-Z0-9_]*)\b/gu,
+    /\bprocess\.env\[["']([A-Z_][A-Z0-9_]*)["']\]/gu,
+    /\bimport\.meta\.env\[["']([A-Z_][A-Z0-9_]*)["']\]/gu,
   ];
 
   for (const pattern of patterns) {

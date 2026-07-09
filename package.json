@@ -1,6 +1,6 @@
 {
   "name": "env-contract",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check that environment variables used in source code are documented in .env.example",
   "type": "module",
   "bin": {

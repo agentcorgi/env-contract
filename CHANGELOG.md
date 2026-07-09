@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - 2026-07-10
+
+- Detect quoted bracket access for Node and Vite environment variables.
+- Document supported static access forms and computed-key behavior.
+
 ## 0.1.0 - 2026-07-10
 
 - Check `.env.example` against environment variables used in JavaScript and TypeScript.

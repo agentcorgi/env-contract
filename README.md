@@ -7,6 +7,9 @@ It recognizes `process.env.NAME` and `import.meta.env.NAME`, scans directories r
 and exits with a non-zero status when variables are missing or stale. There are no runtime
 dependencies.
 
+Quoted bracket access is supported too, including `process.env["NAME"]` and
+`import.meta.env['NAME']`. Computed keys cannot be resolved statically and are ignored.
+
 ## Requirements
 
 - Node.js 20 or newer
