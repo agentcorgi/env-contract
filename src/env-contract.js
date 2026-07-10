@@ -49,7 +49,7 @@ async function collectSourceFiles(entry, files) {
   }
 }
 
-export async function inspectContract({ examplePath, sourcePaths, ignored = [] }) {
+export async function inspectContract({ examplePath, sourcePaths, ignored = [], ignoredPrefixes = [] }) {
   const documented = parseExample(await readFile(resolve(examplePath), "utf8"));
   const used = new Set();
   const files = [];
@@ -64,6 +64,16 @@ export async function inspectContract({ examplePath, sourcePaths, ignored = [] }
     if (!ENV_NAME.test(name)) throw new Error(`Invalid environment variable name: ${name}`);
     documented.delete(name);
     used.delete(name);
+  }
+
+  for (const prefix of ignoredPrefixes) {
+    if (!ENV_NAME.test(prefix)) throw new Error(`Invalid environment variable prefix: ${prefix}`);
+    for (const name of documented) {
+      if (name.startsWith(prefix)) documented.delete(name);
+    }
+    for (const name of used) {
+      if (name.startsWith(prefix)) used.delete(name);
+    }
   }
 
   return {

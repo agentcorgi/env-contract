@@ -37,6 +37,8 @@ Usage: env-contract [options] [source directories]
 Options:
   -e, --example <path>  Environment template (default: .env.example)
   -i, --ignore <name>   Ignore a variable; may be repeated
+      --ignore-prefix <prefix>
+                        Ignore variables starting with a prefix; may be repeated
       --allow-unused    Do not fail for documented variables unused in source
       --json            Print machine-readable output
   -h, --help            Show this help
@@ -46,6 +48,12 @@ For example, a project can keep platform-provided variables out of its contract:
 
 ```sh
 npx env-contract --ignore CI --ignore NODE_ENV src
+```
+
+Ignore a family of variables supplied by a hosting platform:
+
+```sh
+npx env-contract --ignore-prefix PLATFORM_ src
 ```
 
 Use `--json` in automation that needs structured results. A contract mismatch exits with

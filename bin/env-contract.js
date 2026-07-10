@@ -8,6 +8,8 @@ function usage() {
 Options:
   -e, --example <path>  Environment template (default: .env.example)
   -i, --ignore <name>   Ignore a variable; may be repeated
+      --ignore-prefix <prefix>
+                        Ignore variables starting with a prefix; may be repeated
       --allow-unused    Do not fail for documented variables unused in source
       --json            Print machine-readable output
   -h, --help            Show this help`;
@@ -18,6 +20,7 @@ function parseArguments(argv) {
     examplePath: ".env.example",
     sourcePaths: [],
     ignored: [],
+    ignoredPrefixes: [],
     allowUnused: false,
     json: false,
   };
@@ -34,6 +37,10 @@ function parseArguments(argv) {
       const name = argv[++index];
       if (!name) throw new Error(`${argument} requires a variable name`);
       options.ignored.push(name);
+    } else if (argument === "--ignore-prefix") {
+      const prefix = argv[++index];
+      if (!prefix) throw new Error(`${argument} requires a variable prefix`);
+      options.ignoredPrefixes.push(prefix);
     } else if (argument.startsWith("-")) {
       throw new Error(`Unknown option: ${argument}`);
     } else {

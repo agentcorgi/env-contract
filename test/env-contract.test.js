@@ -75,6 +75,27 @@ test("inspectContract ignores named variables", async () => {
   assert.deepEqual(result.used, []);
 });
 
+test("inspectContract ignores variables with configured prefixes", async () => {
+  const root = await mkdtemp(join(tmpdir(), "env-contract-"));
+  const source = join(root, "src");
+  await mkdir(source);
+  await writeFile(join(root, ".env.example"), "API_URL=\nPLATFORM_REGION=\n");
+  await writeFile(
+    join(source, "config.js"),
+    "export const config = { url: process.env.API_URL, id: process.env.PLATFORM_DEPLOYMENT_ID };\n",
+  );
+
+  const result = await inspectContract({
+    examplePath: join(root, ".env.example"),
+    sourcePaths: [source],
+    ignoredPrefixes: ["PLATFORM_"],
+  });
+
+  assert.deepEqual(result.missing, []);
+  assert.deepEqual(result.unused, []);
+  assert.deepEqual(result.used, ["API_URL"]);
+});
+
 test("inspectContract rejects invalid ignored names", async () => {
   const root = await mkdtemp(join(tmpdir(), "env-contract-"));
   const source = join(root, "src");
